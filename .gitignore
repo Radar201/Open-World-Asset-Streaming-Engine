@@ -30,3 +30,21 @@
 *.exe
 *.out
 *.app
+
+# CMake build directories
+/build/
+/out/
+/cmake-build-*/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Visual Studio local files
+.vs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
