@@ -48,3 +48,6 @@ compile_commands.json
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Temporary Folder containing information that is relevant only to me
+/tmp/
