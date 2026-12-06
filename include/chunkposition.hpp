@@ -1,11 +1,12 @@
 #pragma once
 #include <iostream>
-#include "worldposition.hpp"
+#include "worldconstants.hpp"
 
 struct ChunkPosition {
-    int X;
-    int Y;
+    int x;
+    int y;
 
     ChunkPosition();
-    ChunkPosition(int X, int Y);
+    ChunkPosition(const ChunkPosition& pos);
+    ChunkPosition(int x, int y);
 };

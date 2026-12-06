@@ -14,9 +14,9 @@ class World {
         Chunk* getLoadedChunk(int a, int b);
 
         bool validWorld(const WorldPosition* worldPos) const;
-        bool validChunkPos(const ChunkPosition* chunkPos) const;
+        bool validChunkPos(const ChunkPosition& chunkPos) const;
         bool validChunk(const Chunk* chunk) const;
 
-        std::optional<WorldPosition> Chunk2WorldOrigin(const ChunkPosition* chunkPos);
+        std::optional<WorldPosition> Chunk2WorldOrigin(const ChunkPosition& chunkPos);
         std::optional<ChunkPosition> World2Chunk(const WorldPosition* worldPos);
 };

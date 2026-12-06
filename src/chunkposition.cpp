@@ -1,5 +1,9 @@
 #include "chunkposition.hpp"
 
-ChunkPosition::ChunkPosition() : X(128), Y(128) {}
+using namespace WorldConstants;
 
-ChunkPosition::ChunkPosition(int X, int Y) : X(X), Y(Y) {}
+ChunkPosition::ChunkPosition() : x(CHUNKS_PER_AXIS / 2), y(CHUNKS_PER_AXIS / 2) {}
+
+ChunkPosition::ChunkPosition(const ChunkPosition& pos) : x(pos.x), y(pos.y) {}
+
+ChunkPosition::ChunkPosition(int x, int y) : x(x), y(y) {}
