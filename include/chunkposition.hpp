@@ -1,8 +1,11 @@
 #pragma once
 #include <iostream>
-#include "WorldPosition.hpp"
+#include "worldposition.hpp"
 
-struct ChunkPosition : public WorldPosition {
+struct ChunkPosition {
+    int X;
+    int Y;
+
     ChunkPosition();
     ChunkPosition(int X, int Y);
 };

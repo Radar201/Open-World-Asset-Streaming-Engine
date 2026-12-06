@@ -1,24 +1,22 @@
 #pragma once
 #include <iostream>
+#include <optional>
 #include "chunk.hpp"
 #include "worldposition.hpp"
-#include "chunkposition.hpp"
+#include "worldconstants.hpp"
 
 class World {
     private:
-        const int maxCoordinate;
-        const int minCoordinate;
         Chunk* loadedChunks[3][3];
     public:
         World();
 
-        int getMax() const;
-        int getMin() const;
         Chunk* getLoadedChunk(int a, int b);
 
-        bool validWorld(WorldPosition* worldPos);
-        bool validChunk(ChunkPosition* chunkPos);
+        bool validWorld(const WorldPosition* worldPos) const;
+        bool validChunkPos(const ChunkPosition* chunkPos) const;
+        bool validChunk(const Chunk* chunk) const;
 
-        WorldPosition Chunk2World(ChunkPosition* chunkPos);
-        ChunkPosition World2Chunk(WorldPosition* worldPos);
+        std::optional<WorldPosition> Chunk2WorldOrigin(const ChunkPosition* chunkPos);
+        std::optional<ChunkPosition> World2Chunk(const WorldPosition* worldPos);
 };

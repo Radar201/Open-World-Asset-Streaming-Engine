@@ -1,7 +1,9 @@
 #include "world.hpp"
 
+using namespace WorldConstants;
+
 // Constructor
-World::World() : maxCoordinate(8192), minCoordinate(-8192) {
+World::World() {
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
             loadedChunks[i][j] = nullptr;
@@ -10,14 +12,6 @@ World::World() : maxCoordinate(8192), minCoordinate(-8192) {
 }
 
 // Getters
-int World::getMax() const {
-    return maxCoordinate;
-}
-
-int World::getMin() const {
-    return minCoordinate;
-}
-
 Chunk* World::getLoadedChunk(int a, int b) {
     if (a < 0 || a >= 3 || b < 0 || b >= 3) {
         return nullptr;
@@ -26,33 +20,46 @@ Chunk* World::getLoadedChunk(int a, int b) {
 }
 
 // Validity checks
-bool World::validWorld(WorldPosition* worldPos) {
-    if (worldPos->x < minCoordinate || worldPos->x > maxCoordinate ||
-        worldPos->y < minCoordinate || worldPos->y > maxCoordinate ||
-        worldPos == nullptr) {
+bool World::validWorld(const WorldPosition* worldPos) const {
+    if (worldPos == nullptr || worldPos->x < WORLD_MIN || worldPos->x >= WORLD_MAX || worldPos->y < WORLD_MIN || worldPos->y >= WORLD_MAX) {
         return false;
     }
     return true;
 }
 
-bool World::validChunk(ChunkPosition* chunkPos) {
-    Chunk* current = loadedChunks[1][1];
-    if (current == nullptr) {
-        return false;
-    }
-    else if (chunkPos->x < current->getMin().x || chunkPos->x > current->getMax().x ||
-             chunkPos->y < current->getMin().y || chunkPos->y > current->getMax().y ||
-             chunkPos == nullptr) {
+bool World::validChunkPos(const ChunkPosition* chunkPos) const {
+    if (chunkPos == nullptr || chunkPos->X < 0 || chunkPos->X >= CHUNKS_PER_AXIS || chunkPos->Y < 0 || chunkPos->Y >= CHUNKS_PER_AXIS) {
         return false;
     }
     return true;
+}
+
+bool World::validChunk(const Chunk* chunk) const {
+    if (chunk == nullptr) { return false; }
+    else if (!validChunkPos(&chunk->getPos())) { return false; }
+    else { return true; }
 }
 
 // Converstion between World and Chunk Structs
-WorldPosition World::Chunk2World(ChunkPosition* chunkPos) {
-    return WorldPosition(chunkPos->x, chunkPos->y);
+std::optional<WorldPosition> World::Chunk2WorldOrigin(const ChunkPosition* chunkPos) {
+    if (!validChunkPos(chunkPos)) {
+        return std::nullopt;
+    }
+    else {
+        int x = chunkPos->X * 64 - 8192;
+        int y = chunkPos->Y * 64 - 8192;
+    
+        return WorldPosition(x, y);
+    }
 }
 
-ChunkPosition World::World2Chunk(WorldPosition* worldPos) {
-    return ChunkPosition(worldPos->x, worldPos->y);
+std::optional<ChunkPosition> World::World2Chunk(const WorldPosition* worldPos) {
+    if (!validWorld(worldPos)) {
+        return std::nullopt;
+    }
+    else {
+        int X = (worldPos->x + 8192) / 64;
+        int Y = (worldPos->y + 8192) / 64;
+        return ChunkPosition(X, Y);
+    }
 }

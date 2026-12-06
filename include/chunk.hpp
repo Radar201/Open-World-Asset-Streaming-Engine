@@ -5,12 +5,12 @@
 class Chunk {
     private:
         const int id;
-        ChunkPosition max;
-        ChunkPosition min;
+        ChunkPosition position;
     public:
-        Chunk();
         Chunk(int ID);
 
-        ChunkPosition getMax() const;
-        ChunkPosition getMin() const;
+        int getID() const;
+        ChunkPosition getPos() const;
+
+        ~Chunk();
 };

@@ -1,5 +1,5 @@
 #include "chunkposition.hpp"
 
-ChunkPosition::ChunkPosition() : WorldPosition(0, 0) {}
+ChunkPosition::ChunkPosition() : X(128), Y(128) {}
 
-ChunkPosition::ChunkPosition(int X, int Y) : WorldPosition(X, Y) {}
+ChunkPosition::ChunkPosition(int X, int Y) : X(X), Y(Y) {}

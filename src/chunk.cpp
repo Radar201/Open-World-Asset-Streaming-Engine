@@ -1,16 +1,11 @@
 #include "chunk.hpp"
 
-Chunk::Chunk() : id(-1), max(0, 0), min(0, 0) {}
+// Constructor
+// Chunk::Chunk(int ID) : id(ID) {}
 
-Chunk::Chunk(int ID) : id(ID) {
-    max = ChunkPosition((Chunk::id + 1) * 64 - 1, (Chunk::id + 1) * 64 - 1);
-    min = ChunkPosition((Chunk::id) * 64, (Chunk::id) * 64);
-}
+// Getters
+int Chunk::getID() const { return id; }
 
-ChunkPosition Chunk::getMax() const {
-    return max;
-}
+ChunkPosition Chunk::getPos() const { return position; }
 
-ChunkPosition Chunk::getMin() const {
-    return min;
-}
+Chunk::~Chunk() {}
