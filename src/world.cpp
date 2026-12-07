@@ -3,13 +3,7 @@
 using namespace WorldConstants;
 
 // Constructor
-World::World() {
-    for (int i = 0; i < ACTIVE_REGION_WIDTH; i++) {
-        for (int j = 0; j < ACTIVE_REGION_WIDTH; j++) {
-            loadedChunks[i][j] = nullptr;
-        }
-    }
-}
+World::World() : loadedChunks{} {}
 
 // Getters
 Chunk* World::getLoadedChunk(int a, int b) {
@@ -19,47 +13,25 @@ Chunk* World::getLoadedChunk(int a, int b) {
     return loadedChunks[a][b];
 }
 
-// Validity checks
-bool World::validWorld(const WorldPosition* worldPos) const {
-    if (worldPos == nullptr || worldPos->x < WORLD_MIN || worldPos->x >= WORLD_MAX || worldPos->y < WORLD_MIN || worldPos->y >= WORLD_MAX) {
-        return false;
-    }
-    return true;
-}
-
-bool World::validChunkPos(const ChunkPosition& chunkPos) const {
-    if (chunkPos.x < 0 || chunkPos.x >= CHUNKS_PER_AXIS || chunkPos.y < 0 || chunkPos.y >= CHUNKS_PER_AXIS) {
-        return false;
-    }
-    return true;
-}
-
-bool World::validChunk(const Chunk* chunk) const {
-    if (chunk == nullptr) { return false; }
-    else if (!validChunkPos(chunk->getPos())) { return false; }
-    else { return true; }
-}
-
 // Converstion between World and Chunk Structs
-std::optional<WorldPosition> World::Chunk2WorldOrigin(const ChunkPosition& chunkPos) {
-    if (!validChunkPos(chunkPos)) {
-        return std::nullopt;
-    }
-    else {
-        int x = chunkPos.x * CHUNK_SIZE - WORLD_MAX;
-        int y = chunkPos.y * CHUNK_SIZE - WORLD_MAX;
-    
+std::optional<WorldPosition> World::Chunk2WorldOrigin(const ChunkPosition& chunkPos) const {
+    int x = chunkPos.getX() * CHUNK_SIZE + WORLD_MIN;
+    int y = chunkPos.getY() * CHUNK_SIZE + WORLD_MIN;
+    try {
         return WorldPosition(x, y);
     }
-}
-
-std::optional<ChunkPosition> World::World2Chunk(const WorldPosition* worldPos) {
-    if (!validWorld(worldPos)) {
+    catch (const std::out_of_range& error) {
         return std::nullopt;
     }
-    else {
-        int x = (worldPos->x + WORLD_MAX) / CHUNK_SIZE;
-        int y = (worldPos->y + WORLD_MAX) / CHUNK_SIZE;
+}
+
+std::optional<ChunkPosition> World::World2Chunk(const WorldPosition* worldPos) const {   
+    int x = (worldPos->getX() - WORLD_MIN) / CHUNK_SIZE;
+    int y = (worldPos->getY() - WORLD_MIN) / CHUNK_SIZE;
+    try {
         return ChunkPosition(x, y);
+    }
+    catch (const std::out_of_range& error) {
+        return std::nullopt;
     }
 }

@@ -1,10 +1,15 @@
 #pragma once
 #include <iostream>
+#include "worldconstants.hpp"
 
 struct WorldPosition {
-    int x;
-    int y;
+    private:
+        int x;
+        int y;
+    public:
+        explicit WorldPosition();
+        explicit WorldPosition(int x, int y);
 
-    WorldPosition();
-    WorldPosition(int x, int y);
+        int getX() const;
+        int getY() const;
 };

@@ -2,11 +2,14 @@
 #include <iostream>
 #include "worldconstants.hpp"
 
-struct ChunkPosition {
-    int x;
-    int y;
+class ChunkPosition {
+    private:
+        int x;
+        int y;
+    public:
+        explicit ChunkPosition();
+        explicit ChunkPosition(int x, int y);
 
-    ChunkPosition();
-    ChunkPosition(const ChunkPosition& pos);
-    ChunkPosition(int x, int y);
+        int getX() const;
+        int getY() const;
 };

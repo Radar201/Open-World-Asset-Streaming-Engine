@@ -8,8 +8,7 @@ class Chunk {
         int id;
         ChunkPosition position;
     public:
-        Chunk(int ID, const ChunkPosition& pos);
-        Chunk(const ChunkPosition& pos);
+        explicit Chunk(const ChunkPosition& pos);
 
         int getID() const;
         ChunkPosition getPos() const;

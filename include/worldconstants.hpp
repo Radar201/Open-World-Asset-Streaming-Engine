@@ -16,5 +16,5 @@ namespace WorldConstants {
     static_assert(CHUNK_SIZE > 0, "Chunk size must be positive");
     static_assert(WORLD_SIZE % 2 == 0, "World size must be even");
     static_assert(WORLD_SIZE % CHUNK_SIZE == 0, "World size must be divisible by Chunk size");
-    static_assert(CHUNK_LOAD_RADIUS > 0, "Chunk load radius must be positive");
+    static_assert(CHUNK_LOAD_RADIUS >= 0, "Chunk load radius must be non-negative");
 }

@@ -3,11 +3,7 @@
 using namespace WorldConstants;
 
 // Constructor
-Chunk::Chunk(int ID, const ChunkPosition& pos) : id(ID), position(pos) {}
-
-Chunk::Chunk(const ChunkPosition& pos) : position(pos) {
-    id = (pos.y * CHUNKS_PER_AXIS) + pos.x;
-}
+explicit Chunk::Chunk(const ChunkPosition& pos) : id(pos.getY() * CHUNKS_PER_AXIS + pos.getX()), position(pos) {}
 
 // Getters
 int Chunk::getID() const { return id; }

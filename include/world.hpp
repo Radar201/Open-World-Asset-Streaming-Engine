@@ -7,16 +7,12 @@
 
 class World {
     private:
-        Chunk* loadedChunks[3][3];
+        Chunk* loadedChunks[ACTIVE_REGION_WIDTH][ACTIVE_REGION_WIDTH];
     public:
         World();
 
         Chunk* getLoadedChunk(int a, int b);
 
-        bool validWorld(const WorldPosition* worldPos) const;
-        bool validChunkPos(const ChunkPosition& chunkPos) const;
-        bool validChunk(const Chunk* chunk) const;
-
-        std::optional<WorldPosition> Chunk2WorldOrigin(const ChunkPosition& chunkPos);
-        std::optional<ChunkPosition> World2Chunk(const WorldPosition* worldPos);
+        std::optional<WorldPosition> Chunk2WorldOrigin(const ChunkPosition& chunkPos) const;
+        std::optional<ChunkPosition> World2Chunk(const WorldPosition* worldPos) const;
 };
