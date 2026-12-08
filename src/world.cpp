@@ -1,37 +1,29 @@
 #include "world.hpp"
-
-using namespace WorldConstants;
+#include <stdexcept>
 
 // Constructor
 World::World() : loadedChunks{} {}
 
 // Getters
 Chunk* World::getLoadedChunk(int a, int b) {
-    if (a < 0 || a >= ACTIVE_REGION_WIDTH || b < 0 || b >= ACTIVE_REGION_WIDTH) {
+    if (a < 0 || a >= WorldConstants::ACTIVE_REGION_WIDTH || b < 0 || b >= WorldConstants::ACTIVE_REGION_WIDTH) {
         return nullptr;
     }
     return loadedChunks[a][b];
 }
 
-// Converstion between World and Chunk Structs
-std::optional<WorldPosition> World::Chunk2WorldOrigin(const ChunkPosition& chunkPos) const {
-    int x = chunkPos.getX() * CHUNK_SIZE + WORLD_MIN;
-    int y = chunkPos.getY() * CHUNK_SIZE + WORLD_MIN;
-    try {
-        return WorldPosition(x, y);
-    }
-    catch (const std::out_of_range& error) {
-        return std::nullopt;
-    }
+// Converstion between World and Chunk Classes
+WorldPosition World::Chunk2WorldOrigin(const ChunkPosition& chunkPos) const {
+    int x = chunkPos.getX() * WorldConstants::CHUNK_SIZE + WorldConstants::WORLD_MIN;
+    int y = chunkPos.getY() * WorldConstants::CHUNK_SIZE + WorldConstants::WORLD_MIN;
+
+    return WorldPosition(x, y);
 }
 
-std::optional<ChunkPosition> World::World2Chunk(const WorldPosition* worldPos) const {   
-    int x = (worldPos->getX() - WORLD_MIN) / CHUNK_SIZE;
-    int y = (worldPos->getY() - WORLD_MIN) / CHUNK_SIZE;
-    try {
-        return ChunkPosition(x, y);
-    }
-    catch (const std::out_of_range& error) {
-        return std::nullopt;
-    }
+ChunkPosition World::World2Chunk(const WorldPosition& worldPos) const {       
+    int x = (worldPos.getX() - WorldConstants::WORLD_MIN) / WorldConstants::CHUNK_SIZE;
+    int y = (worldPos.getY() - WorldConstants::WORLD_MIN) / WorldConstants::CHUNK_SIZE;
+    
+    return ChunkPosition(x, y);
+    
 }

@@ -1,5 +1,4 @@
 #pragma once
-#include <iostream>
 #include "worldconstants.hpp"
 
 struct WorldPosition {
@@ -7,7 +6,7 @@ struct WorldPosition {
         int x;
         int y;
     public:
-        explicit WorldPosition();
+        WorldPosition();
         explicit WorldPosition(int x, int y);
 
         int getX() const;

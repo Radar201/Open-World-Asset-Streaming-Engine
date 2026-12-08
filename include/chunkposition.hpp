@@ -1,5 +1,4 @@
 #pragma once
-#include <iostream>
 #include "worldconstants.hpp"
 
 class ChunkPosition {
@@ -7,7 +6,7 @@ class ChunkPosition {
         int x;
         int y;
     public:
-        explicit ChunkPosition();
+        ChunkPosition();
         explicit ChunkPosition(int x, int y);
 
         int getX() const;

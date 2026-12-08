@@ -1,11 +1,10 @@
 #include "chunkposition.hpp"
+#include <stdexcept>
 
-using namespace WorldConstants;
-
-ChunkPosition::ChunkPosition() : x(CHUNKS_PER_AXIS / 2), y(CHUNKS_PER_AXIS / 2) {}
+ChunkPosition::ChunkPosition() : x(WorldConstants::CHUNKS_PER_AXIS / 2), y(WorldConstants::CHUNKS_PER_AXIS / 2) {}
 
 ChunkPosition::ChunkPosition(int x, int y) : x(x), y(y) {
-    if (0 > x || x >= CHUNKS_PER_AXIS || 0 > y || y >= CHUNKS_PER_AXIS) {
+    if (0 > x || x >= WorldConstants::CHUNKS_PER_AXIS || 0 > y || y >= WorldConstants::CHUNKS_PER_AXIS) {
         throw std::out_of_range("Chunk coordinates are not within range");
     }
 }

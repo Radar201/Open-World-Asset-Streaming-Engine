@@ -1,11 +1,10 @@
 #include "worldposition.hpp"
+#include <stdexcept>
 
-using namespace WorldConstants;
+WorldPosition::WorldPosition() : x(0), y(0) {}
 
-explicit WorldPosition::WorldPosition() : x(0), y(0) {}
-
-explicit WorldPosition::WorldPosition(int x, int y) : x(x), y(y) {
-    if (WORLD_MIN > x || x >= WORLD_MAX || WORLD_MIN > y || y >= WORLD_MAX) {
+WorldPosition::WorldPosition(int x, int y) : x(x), y(y) {
+    if (WorldConstants::WORLD_MIN > x || x >= WorldConstants::WORLD_MAX || WorldConstants::WORLD_MIN > y || y >= WorldConstants::WORLD_MAX) {
         throw std::out_of_range("World coordinates are not within range");
     }
 }
