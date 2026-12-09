@@ -4,7 +4,6 @@
 #include "chunkposition.hpp"
 #include "worldposition.hpp"
 #include "player.hpp"
-
 class World {
     private:
         Player player;
@@ -23,7 +22,7 @@ class World {
         void right();
         void left();
 
-        bool boarderChunk(const Chunk& chunk);
+        bool borderChunk(const Chunk& chunk);
 
         void move(char input);
 };

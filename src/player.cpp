@@ -9,7 +9,7 @@ Player::Player(const WorldPosition& pos) : position(pos) {}
 // Getters
 WorldPosition Player::getPosition() const { return position; }
 
-// Movement Validation
+// Movement Validation in World Coordinates
 bool Player::moveX(int X) {
     int newX = position.getX() + X;
     if (newX < WorldConstants::WORLD_MIN || newX >= WorldConstants::WORLD_MAX) {
@@ -28,6 +28,7 @@ bool Player::moveY(int Y) {
     return true;
 }
 
+// Switch case for movement based on input from user
 bool Player::movement(char d) {
     switch (d) {
         case 'w':

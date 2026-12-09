@@ -5,7 +5,8 @@
 int main() {
     std::cout << "Open World Asset Streaming Engine\n"
               << "Version 0.1.0\n"
-              << "Engine initialized successfully.\n";
+              << "Engine initialized successfully.\n"
+              << std::endl;
     
     World world;
 
@@ -32,7 +33,7 @@ int main() {
     }
 
     std::cout << "Round Trip Testing:\n" 
-              << "Validation Passed: " << validation << " out of " << (WorldConstants::ACTIVE_REGION_WIDTH * WorldConstants::ACTIVE_REGION_WIDTH) << std::endl
+              << "Validation Passed: " << validation << " out of " << WorldConstants::TOTAL_CHUNKS << std::endl
               << "Failed: " << fail << "\n";
 
     if (fail > 0) {

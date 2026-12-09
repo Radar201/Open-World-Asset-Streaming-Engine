@@ -2,7 +2,7 @@
 #include <stdexcept>
 
 // Constructor
-World::World() : loadedChunks{} {}
+World::World() : loadedChunks{}, player() {}
 
 // Getters
 Chunk* World::getLoadedChunk(int a, int b) {
@@ -11,6 +11,8 @@ Chunk* World::getLoadedChunk(int a, int b) {
     }
     return loadedChunks[a][b];
 }
+
+Player& World::getPlayer() { return player; }
 
 // Converstion between World and Chunk Classes
 WorldPosition World::Chunk2WorldOrigin(const ChunkPosition& chunkPos) const {
@@ -37,7 +39,7 @@ void World::up() {
             loadedChunks[i][j] = loadedChunks[i][j - 1];
         }
     }
-    if (top == nullptr || boarderChunk(*top)) {
+    if (top == nullptr || borderChunk(*top)) {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
             loadedChunks[i][0] = nullptr;
         }
@@ -50,6 +52,7 @@ void World::up() {
             }
             else {
                 ChunkPosition next = loadedChunks[i][1]->getPos();
+                delete loadedChunks[i][0];
                 loadedChunks[i][0] = new Chunk(ChunkPosition(next.getX(), next.getY() - 1));
             }
         }
@@ -64,7 +67,7 @@ void World::down() {
             loadedChunks[i][j] = loadedChunks[i][j + 1];
         }
     }
-    if (bottom == nullptr || boarderChunk(*bottom)) {
+    if (bottom == nullptr || borderChunk(*bottom)) {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
             loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1] = nullptr;
         }
@@ -77,6 +80,7 @@ void World::down() {
             }
             else {
                 ChunkPosition next = loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 2]->getPos();
+                delete loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1];
                 loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1] = new Chunk(ChunkPosition(next.getX(), next.getY() + 1));
             }
         }
@@ -91,7 +95,7 @@ void World::right() {
             loadedChunks[i][j] = loadedChunks[i + 1][j];
         }
     }
-    if (right == nullptr || boarderChunk(*right)) {
+    if (right == nullptr || borderChunk(*right)) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
             loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j] = nullptr;
         }
@@ -104,7 +108,8 @@ void World::right() {
             }
             else {
                 ChunkPosition next = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 2][j]->getPos();
-                loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j] = new Chunk(ChunkPosition(next.getX(), next.getY() - 1));
+                delete loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j];
+                loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j] = new Chunk(ChunkPosition(next.getX() + 1, next.getY()));
             }
         }
     }
@@ -118,7 +123,7 @@ void World::left() {
             loadedChunks[i][j] = loadedChunks[i - 1][j];
         }
     }
-    if (left == nullptr || boarderChunk(*left)) {
+    if (left == nullptr || borderChunk(*left)) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
             loadedChunks[0][j] = nullptr;
         }
@@ -131,6 +136,7 @@ void World::left() {
             }
             else {
                 ChunkPosition next = loadedChunks[1][j]->getPos();
+                delete loadedChunks[0][j];
                 loadedChunks[0][j] = new Chunk(ChunkPosition(next.getX() - 1, next.getY()));
             }
         }
@@ -138,7 +144,7 @@ void World::left() {
 }
 
 // Validity check for whether a chunk is on the boarder or not
-bool World::boarderChunk(const Chunk& chunk ) {
+bool World::borderChunk(const Chunk& chunk ) {
     int x = chunk.getPos().getX();
     int y = chunk.getPos().getY();
 
@@ -176,5 +182,4 @@ void World::move(char input) {
     else {
         throw (std::invalid_argument("Player is at the edge of the world"));
     }
-
 }
