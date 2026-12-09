@@ -1,0 +1,44 @@
+#include "worldconstants.hpp"
+#include "player.hpp"
+
+// Constructors
+Player::Player() : position(WorldPosition()) {}
+
+Player::Player(const WorldPosition& pos) : position(pos) {}
+
+// Getters
+WorldPosition Player::getPosition() const { return position; }
+
+// Movement Validation
+bool Player::moveX(int X) {
+    int newX = position.getX() + X;
+    if (newX < WorldConstants::WORLD_MIN || newX >= WorldConstants::WORLD_MAX) {
+        return false;
+    }
+    position = WorldPosition(newX, position.getY());
+    return true;
+}
+
+bool Player::moveY(int Y) {
+    int newY = position.getY() + Y;
+    if (newY < WorldConstants::WORLD_MIN || newY >= WorldConstants::WORLD_MAX) {
+        return false;
+    }
+    position = WorldPosition(position.getX(), newY);
+    return true;
+}
+
+bool Player::movement(char d) {
+    switch (d) {
+        case 'w':
+            return moveY(WorldConstants::PLAYER_SPEED);
+        case 's':
+            return moveY(-WorldConstants::PLAYER_SPEED);
+        case 'a':
+            return moveX(-WorldConstants::PLAYER_SPEED);
+        case 'd':
+            return moveX(WorldConstants::PLAYER_SPEED);
+        default:
+            return false;
+    }
+}

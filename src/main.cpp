@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstdlib>
 #include "world.hpp"
 
 int main() {
@@ -11,14 +12,17 @@ int main() {
     int validation = 0;
     int fail = 0;
 
-    for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
-        for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
+    for (int i = 0; i < WorldConstants::CHUNKS_PER_AXIS; i++) {
+        for (int j = 0; j < WorldConstants::CHUNKS_PER_AXIS; j++) {
             ChunkPosition pos(i, j);
-            Chunk chunk(pos);
-            WorldPosition P = world.Chunk2WorldOrigin(chunk.getPos());
+            WorldPosition W = world.Chunk2WorldOrigin(pos);
+            ChunkPosition C = world.World2Chunk(W);
+            
+            int cX = C.getX();
+            int cY = C.getY();
 
-            if (chunk.getPos().getX() != world.World2Chunk(P).getX() || chunk.getPos().getY() != world.World2Chunk(P).getY()) {
-                std::cout << "Validation failed for Chunk at (" << chunk.getPos().getX() << ", " << chunk.getPos().getY() << ")\n";
+            if (cX != i || cY != j) {
+                std::cout << "Validation failed for Chunk at (" << i << ", " << j << ")\n";
                 fail++;   
             }
             else {
@@ -27,8 +31,13 @@ int main() {
         }
     }
 
-    std::cout << "Validation Passed: " << validation << " out of " << (WorldConstants::ACTIVE_REGION_WIDTH * WorldConstants::ACTIVE_REGION_WIDTH) << std::endl
+    std::cout << "Round Trip Testing:\n" 
+              << "Validation Passed: " << validation << " out of " << (WorldConstants::ACTIVE_REGION_WIDTH * WorldConstants::ACTIVE_REGION_WIDTH) << std::endl
               << "Failed: " << fail << "\n";
 
-    return 0;
+    if (fail > 0) {
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
 }

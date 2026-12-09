@@ -1,3 +1,4 @@
+#include "worldconstants.hpp"
 #include "worldposition.hpp"
 #include <stdexcept>
 

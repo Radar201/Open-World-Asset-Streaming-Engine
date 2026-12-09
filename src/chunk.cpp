@@ -1,3 +1,4 @@
+#include "worldconstants.hpp"
 #include "chunk.hpp"
 
 // Constructor

@@ -1,5 +1,4 @@
 #pragma once
-#include "worldconstants.hpp"
 
 class ChunkPosition {
     private:
@@ -11,4 +10,6 @@ class ChunkPosition {
 
         int getX() const;
         int getY() const;
+
+        bool operator==(const ChunkPosition& pos) const;
 };

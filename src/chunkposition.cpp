@@ -1,6 +1,8 @@
+#include "worldconstants.hpp"
 #include "chunkposition.hpp"
 #include <stdexcept>
 
+// Constructors
 ChunkPosition::ChunkPosition() : x(WorldConstants::CHUNKS_PER_AXIS / 2), y(WorldConstants::CHUNKS_PER_AXIS / 2) {}
 
 ChunkPosition::ChunkPosition(int x, int y) : x(x), y(y) {
@@ -9,6 +11,16 @@ ChunkPosition::ChunkPosition(int x, int y) : x(x), y(y) {
     }
 }
 
+// Getters
 int ChunkPosition::getX() const { return x; }
 
 int ChunkPosition::getY() const { return y; }
+
+// Comparitor
+bool ChunkPosition::operator==(const ChunkPosition& pos) const {
+    if (x == pos.getX() && y == pos.getY()) {
+        return true;
+    }
+    
+    return false;
+}

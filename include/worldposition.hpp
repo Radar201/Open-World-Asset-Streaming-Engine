@@ -1,7 +1,6 @@
 #pragma once
-#include "worldconstants.hpp"
 
-struct WorldPosition {
+class WorldPosition {
     private:
         int x;
         int y;

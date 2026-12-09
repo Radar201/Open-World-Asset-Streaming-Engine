@@ -11,10 +11,14 @@ namespace WorldConstants {
     inline constexpr int CHUNK_LOAD_RADIUS = 1;
     inline constexpr int ACTIVE_REGION_WIDTH = (2 * CHUNK_LOAD_RADIUS) + 1;
 
+    // Player Constants
+    inline constexpr int PLAYER_SPEED = 1;
+
     // Compile-Time Validation
     static_assert(WORLD_SIZE > 0, "World size must be positive");
     static_assert(CHUNK_SIZE > 0, "Chunk size must be positive");
     static_assert(WORLD_SIZE % 2 == 0, "World size must be even");
     static_assert(WORLD_SIZE % CHUNK_SIZE == 0, "World size must be divisible by Chunk size");
     static_assert(CHUNK_LOAD_RADIUS >= 0, "Chunk load radius must be non-negative");
+    static_assert(PLAYER_SPEED < CHUNK_SIZE, "Player must not be fast enough to move a whole Chunk's width in 1 movement");
 }
