@@ -4,6 +4,8 @@
 // Constructors
 Player::Player() : position(WorldPosition()) {}
 
+Player::Player(const Player& p) : position(p.getPosition()) {}
+
 Player::Player(const WorldPosition& pos) : position(pos) {}
 
 // Getters
@@ -26,6 +28,10 @@ bool Player::moveY(int Y) {
     }
     position = WorldPosition(position.getX(), newY);
     return true;
+}
+
+void Player::setPosition(const WorldPosition& pos) {
+    position = pos;
 }
 
 // Switch case for movement based on input from user

@@ -3,7 +3,7 @@
 #include <stdexcept>
 
 // Constructors
-ChunkPosition::ChunkPosition() : x(WorldConstants::CHUNKS_PER_AXIS / 2), y(WorldConstants::CHUNKS_PER_AXIS / 2) {}
+ChunkPosition::ChunkPosition() : x((WorldConstants::CHUNKS_PER_AXIS - 1) / 2), y((WorldConstants::CHUNKS_PER_AXIS - 1) / 2) {}
 
 ChunkPosition::ChunkPosition(int x, int y) : x(x), y(y) {
     if (0 > x || x >= WorldConstants::CHUNKS_PER_AXIS || 0 > y || y >= WorldConstants::CHUNKS_PER_AXIS) {
