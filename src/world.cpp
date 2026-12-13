@@ -8,7 +8,7 @@ World::World() : player() {
     int n = ((WorldConstants::CHUNKS_PER_AXIS) / 2) - (WorldConstants::CHUNK_LOAD_RADIUS);
     for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {            
-            loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(n + i, n + j));
+            loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(n + i, n + j - 1));
         }
     }
 }
@@ -22,7 +22,12 @@ World::World(const Player& p) : player(p) {
     int y = World2Chunk(p.getPosition()).getY();
     for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
-            loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(x - WorldConstants::CHUNK_LOAD_RADIUS + i, y - WorldConstants::CHUNK_LOAD_RADIUS + j));
+            if (x - WorldConstants::CHUNK_LOAD_RADIUS + i < 0 || x - WorldConstants::CHUNK_LOAD_RADIUS + i >= WorldConstants::CHUNKS_PER_AXIS || y - WorldConstants::CHUNK_LOAD_RADIUS + j < 0 || y - WorldConstants::CHUNK_LOAD_RADIUS + j >= WorldConstants::CHUNKS_PER_AXIS) {
+                loadedChunks[i][j] = nullptr;
+            }
+            else {
+                loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(x - WorldConstants::CHUNK_LOAD_RADIUS + i, y - WorldConstants::CHUNK_LOAD_RADIUS + j));
+            }
         }
     }
 }
@@ -36,7 +41,12 @@ World::World(const WorldPosition& lastPos) : player(lastPos) {
     int y = World2Chunk(lastPos).getY();
     for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
-            loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(x - WorldConstants::CHUNK_LOAD_RADIUS + i, y - WorldConstants::CHUNK_LOAD_RADIUS + j));
+            if (x - WorldConstants::CHUNK_LOAD_RADIUS + i < 0 || x - WorldConstants::CHUNK_LOAD_RADIUS + i >= WorldConstants::CHUNKS_PER_AXIS || y - WorldConstants::CHUNK_LOAD_RADIUS + j < 0 || y - WorldConstants::CHUNK_LOAD_RADIUS + j >= WorldConstants::CHUNKS_PER_AXIS) {
+                loadedChunks[i][j] = nullptr;
+            }
+            else {
+                loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(x - WorldConstants::CHUNK_LOAD_RADIUS + i, y - WorldConstants::CHUNK_LOAD_RADIUS + j));
+            }
         }
     }
 }
@@ -76,7 +86,7 @@ void World::up() {
             loadedChunks[i][j] = std::move(loadedChunks[i][j - 1]);
         }
     }
-    if (top == nullptr || borderChunk(*top)) {
+    if (top == nullptr || top->getPos().getY() == 0) {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
             loadedChunks[i][0].reset();
         }
@@ -103,7 +113,7 @@ void World::down() {
             loadedChunks[i][j] = std::move(loadedChunks[i][j + 1]);
         }
     }
-    if (bottom == nullptr || borderChunk(*bottom)) {
+    if (bottom == nullptr || bottom->getPos().getY() == WorldConstants::CHUNKS_PER_AXIS - 1) {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
             loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1].reset();
         }
@@ -130,7 +140,7 @@ void World::right() {
             loadedChunks[i][j] = std::move(loadedChunks[i + 1][j]);
         }
     }
-    if (right == nullptr || borderChunk(*right)) {
+    if (right == nullptr || right->getPos().getX() == WorldConstants::CHUNKS_PER_AXIS - 1) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
             loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j].reset();
         }
@@ -157,7 +167,7 @@ void World::left() {
             loadedChunks[i][j] = std::move(loadedChunks[i - 1][j]);
         }
     }
-    if (left == nullptr || borderChunk(*left)) {
+    if (left == nullptr || left->getPos().getX() == 0) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
             loadedChunks[0][j].reset();
         }
