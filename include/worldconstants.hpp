@@ -19,6 +19,6 @@ namespace WorldConstants {
     static_assert(CHUNK_SIZE > 0, "Chunk size must be positive");
     static_assert(WORLD_SIZE % 2 == 0, "World size must be even");
     static_assert(WORLD_SIZE % CHUNK_SIZE == 0, "World size must be divisible by Chunk size");
-    static_assert(CHUNK_LOAD_RADIUS >= 0, "Chunk load radius must be non-negative");
+    static_assert(CHUNK_LOAD_RADIUS >= 1, "Chunk load radius must be at least 1");
     static_assert(0 < PLAYER_SPEED && PLAYER_SPEED < CHUNK_SIZE, "Player must not be fast enough to move a whole Chunk's width in 1 movement");
 }
