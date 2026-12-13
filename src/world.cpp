@@ -5,7 +5,7 @@
 
 //Default constructor that creates and loads the world with the player in the center of the world.
 World::World() : player() {
-    int n = ((WorldConstants::CHUNKS_PER_AXIS - 1) / 2) - (WorldConstants::CHUNK_LOAD_RADIUS);
+    int n = ((WorldConstants::CHUNKS_PER_AXIS) / 2) - (WorldConstants::CHUNK_LOAD_RADIUS);
     for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {            
             loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(n + i, n + j));
@@ -54,13 +54,13 @@ Player& World::getPlayer() { return player; }
 // Converstion between World and Chunk Classes
 WorldPosition World::Chunk2WorldOrigin(const ChunkPosition& chunkPos) const {
     int x = chunkPos.getX() * WorldConstants::CHUNK_SIZE + WorldConstants::WORLD_MIN;
-    int y = -(chunkPos.getY() * WorldConstants::CHUNK_SIZE + WorldConstants::WORLD_MIN - 1);
+    int y = - chunkPos.getY() * WorldConstants::CHUNK_SIZE + WorldConstants::WORLD_MAX - 1;
 
     return WorldPosition(x, y);
 }
 
 ChunkPosition World::World2Chunk(const WorldPosition& worldPos) const {       
-    int x = (worldPos.getX() - WorldConstants::WORLD_MIN - 1) / WorldConstants::CHUNK_SIZE;
+    int x = (worldPos.getX() - WorldConstants::WORLD_MIN) / WorldConstants::CHUNK_SIZE;
     int y = (WorldConstants::WORLD_MAX - worldPos.getY() - 1) / WorldConstants::CHUNK_SIZE;
     
     return ChunkPosition(x, y);
@@ -89,7 +89,7 @@ void World::up() {
             }
             else {
                 ChunkPosition next = loadedChunks[i][1]->getPos();
-                loadedChunks[i][0] = std::make_unique<Chunk>(ChunkPosition(next.getX(), next.getY() + 1));
+                loadedChunks[i][0] = std::make_unique<Chunk>(ChunkPosition(next.getX(), next.getY() - 1));
             }
         }
     }
