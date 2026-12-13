@@ -51,9 +51,3 @@ Thumbs.db
 
 # Temporary Folder containing information that is relevant only to me
 /tmp/
-
-# Test Files not needed to be added yet
-/test/cornerCheck.cpp
-/test/roundTrip.cpp
-/test/validId.cpp
-/test/allX&Y.cpp
