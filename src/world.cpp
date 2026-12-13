@@ -3,14 +3,28 @@
 #include <utility>
 #include <stdexcept>
 
-//Default constructor that creates and loads the world with the player in the center of the world.
-World::World() : player() {
+/*
+ * Default constructor that creates and loads the world with the player in the center of the world.
+ * This has 2 cases where the number of Chunks per axis is even or odd,
+ * the loading indexing is different for each case.
+ */
+ World::World() : player() {
     int n = ((WorldConstants::CHUNKS_PER_AXIS) / 2) - (WorldConstants::CHUNK_LOAD_RADIUS);
-    for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
-        for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {            
-            loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(n + i, n + j - 1));
+    if (WorldConstants::CHUNKS_PER_AXIS % 2 == 0) {
+        for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
+            for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {            
+                loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(n + i, n + j - 1));
+            }
         }
     }
+    else {
+        for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
+            for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {            
+                loadedChunks[i][j] = std::make_unique<Chunk>(ChunkPosition(n + i, n + j));
+            }
+        }
+    }
+    
 }
 
 /* 
@@ -52,14 +66,16 @@ World::World(const WorldPosition& lastPos) : player(lastPos) {
 }
 
 // Getters
-const Chunk* World::getLoadedChunk(int a, int b) {
+const Chunk* World::getLoadedChunk(int a, int b) const {
     if (a < 0 || a >= WorldConstants::ACTIVE_REGION_WIDTH || b < 0 || b >= WorldConstants::ACTIVE_REGION_WIDTH) {
         return nullptr;
     }
     return loadedChunks[a][b].get();
 }
 
-Player& World::getPlayer() { return player; }
+/*
+ * Player& World::getPlayer() { return player; }
+ */
 
 // Converstion between World and Chunk Classes
 WorldPosition World::Chunk2WorldOrigin(const ChunkPosition& chunkPos) const {
@@ -187,7 +203,7 @@ void World::left() {
 }
 
 // Validity check for whether a chunk is on the boarder or not
-bool World::borderChunk(const Chunk& chunk ) {
+bool World::borderChunk(const Chunk& chunk ) const {
     int x = chunk.getPos().getX();
     int y = chunk.getPos().getY();
 
