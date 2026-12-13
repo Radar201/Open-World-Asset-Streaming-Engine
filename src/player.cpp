@@ -4,8 +4,6 @@
 // Constructors
 Player::Player() : position(WorldPosition()) {}
 
-Player::Player(const Player& p) : position(p.getPosition()) {}
-
 Player::Player(const WorldPosition& pos) : position(pos) {}
 
 // Getters

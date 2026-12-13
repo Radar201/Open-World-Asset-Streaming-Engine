@@ -12,6 +12,8 @@ class World {
         Player player;
         std::array<std::array<std::unique_ptr<Chunk>, WorldConstants::ACTIVE_REGION_WIDTH>, WorldConstants::ACTIVE_REGION_WIDTH> loadedChunks;
         
+        Player& getPlayer();
+        
         void up();
         void down();
         void right();
@@ -21,8 +23,7 @@ class World {
         World(const Player& p);
         World(const WorldPosition& lastPos);
 
-        std::unique_ptr<Chunk> getLoadedChunk(int a, int b);
-        Player& getPlayer();
+        const Chunk* getLoadedChunk(int a, int b);
 
         WorldPosition Chunk2WorldOrigin(const ChunkPosition& chunkPos) const;
         ChunkPosition World2Chunk(const WorldPosition& worldPos) const;

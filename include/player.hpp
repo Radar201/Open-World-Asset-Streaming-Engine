@@ -11,7 +11,6 @@ class Player {
         void setPosition(const WorldPosition& pos);
     public:
         Player();
-        explicit Player(const Player& p);
         explicit Player(const WorldPosition& pos);
         
         WorldPosition getPosition() const;

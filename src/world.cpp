@@ -1,4 +1,6 @@
 #include "world.hpp"
+#include <memory>
+#include <utility>
 #include <stdexcept>
 
 //Default constructor that creates and loads the world with the player in the center of the world.
@@ -40,11 +42,11 @@ World::World(const WorldPosition& lastPos) : player(lastPos) {
 }
 
 // Getters
-std::unique_ptr<Chunk> World::getLoadedChunk(int a, int b) {
+const Chunk* World::getLoadedChunk(int a, int b) {
     if (a < 0 || a >= WorldConstants::ACTIVE_REGION_WIDTH || b < 0 || b >= WorldConstants::ACTIVE_REGION_WIDTH) {
         return nullptr;
     }
-    return loadedChunks[a][b];
+    return loadedChunks[a][b].get();
 }
 
 Player& World::getPlayer() { return player; }
@@ -52,14 +54,14 @@ Player& World::getPlayer() { return player; }
 // Converstion between World and Chunk Classes
 WorldPosition World::Chunk2WorldOrigin(const ChunkPosition& chunkPos) const {
     int x = chunkPos.getX() * WorldConstants::CHUNK_SIZE + WorldConstants::WORLD_MIN;
-    int y = chunkPos.getY() * WorldConstants::CHUNK_SIZE + WorldConstants::WORLD_MIN;
+    int y = -(chunkPos.getY() * WorldConstants::CHUNK_SIZE + WorldConstants::WORLD_MIN - 1);
 
     return WorldPosition(x, y);
 }
 
 ChunkPosition World::World2Chunk(const WorldPosition& worldPos) const {       
     int x = (worldPos.getX() - WorldConstants::WORLD_MIN - 1) / WorldConstants::CHUNK_SIZE;
-    int y = (worldPos.getY() - WorldConstants::WORLD_MIN - 1) / WorldConstants::CHUNK_SIZE;
+    int y = (WorldConstants::WORLD_MAX - worldPos.getY() - 1) / WorldConstants::CHUNK_SIZE;
     
     return ChunkPosition(x, y);
     
@@ -67,112 +69,108 @@ ChunkPosition World::World2Chunk(const WorldPosition& worldPos) const {
 
 // Loading functions depending on the player's direction of movement
 void World::up() {    
-    std::unique_ptr<Chunk> top = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH / 2][0];
+    const Chunk* top = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH / 2][0].get();
     // Loop to move Chunks down a level
     for (int j = WorldConstants::ACTIVE_REGION_WIDTH - 1; j > 0; j--) {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
-            loadedChunks[i][j] = loadedChunks[i][j - 1];
+            loadedChunks[i][j] = std::move(loadedChunks[i][j - 1]);
         }
     }
     if (top == nullptr || borderChunk(*top)) {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
-            loadedChunks[i][0] = nullptr;
+            loadedChunks[i][0].reset();
         }
         return;
     }
     else {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
             if (loadedChunks[i][1] == nullptr) {
-                loadedChunks[i][0] = nullptr;
+                loadedChunks[i][0].reset();
             }
             else {
                 ChunkPosition next = loadedChunks[i][1]->getPos();
-                delete loadedChunks[i][0];
-                loadedChunks[i][0] = new Chunk(ChunkPosition(next.getX(), next.getY() - 1));
+                loadedChunks[i][0] = std::make_unique<Chunk>(ChunkPosition(next.getX(), next.getY() + 1));
             }
         }
     }
 }
 
 void World::down() {
-    std::unique_ptr<Chunk> bottom = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH / 2][WorldConstants::ACTIVE_REGION_WIDTH - 1];
+    const Chunk* bottom = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH / 2][WorldConstants::ACTIVE_REGION_WIDTH - 1].get();
     // Loop to move Chunks up a level
     for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH - 1; j++) {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
-            loadedChunks[i][j] = loadedChunks[i][j + 1];
+            loadedChunks[i][j] = std::move(loadedChunks[i][j + 1]);
         }
     }
     if (bottom == nullptr || borderChunk(*bottom)) {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
-            loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1] = nullptr;
+            loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1].reset();
         }
         return;
     }
     else {
         for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH; i++) {
             if (loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 2] == nullptr) {
-                loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1] = nullptr;
+                loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1].reset();
             }
             else {
                 ChunkPosition next = loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 2]->getPos();
-                delete loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1];
-                loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1] = new Chunk(ChunkPosition(next.getX(), next.getY() + 1));
+                loadedChunks[i][WorldConstants::ACTIVE_REGION_WIDTH - 1] = std::make_unique<Chunk>(ChunkPosition(next.getX(), next.getY() + 1));
             }
         }
     }
 }
 
 void World::right() {
-    std::unique_ptr<Chunk> right = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][WorldConstants::ACTIVE_REGION_WIDTH / 2];
+    const Chunk* right = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][WorldConstants::ACTIVE_REGION_WIDTH / 2].get();
     // Loop to move Chunks left a level
     for (int i = 0; i < WorldConstants::ACTIVE_REGION_WIDTH - 1; i++) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
-            loadedChunks[i][j] = loadedChunks[i + 1][j];
+            loadedChunks[i][j] = std::move(loadedChunks[i + 1][j]);
         }
     }
     if (right == nullptr || borderChunk(*right)) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
-            loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j] = nullptr;
+            loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j].reset();
         }
         return;
     }
     else {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
             if (loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 2][j] == nullptr) {
-                loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j] = nullptr;
+                loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j].reset();
             }
             else {
                 ChunkPosition next = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 2][j]->getPos();
-                delete loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j];
-                loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j] = new Chunk(ChunkPosition(next.getX() + 1, next.getY()));
+                loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH - 1][j] = std::make_unique<Chunk>(ChunkPosition(next.getX() + 1, next.getY()));
             }
         }
     }
 }
 
 void World::left() {
-    std::unique_ptr<Chunk> left = loadedChunks[0][WorldConstants::ACTIVE_REGION_WIDTH / 2];
+    const Chunk* left = loadedChunks[0][WorldConstants::ACTIVE_REGION_WIDTH / 2].get();
     // Loop to move Chunks right a level
     for (int i = WorldConstants::ACTIVE_REGION_WIDTH - 1; i > 0; i--) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
-            loadedChunks[i][j] = loadedChunks[i - 1][j];
+            loadedChunks[i][j] = std::move(loadedChunks[i - 1][j]);
         }
     }
     if (left == nullptr || borderChunk(*left)) {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
-            loadedChunks[0][j] = nullptr;
+            loadedChunks[0][j].reset();
         }
         return;
     }
     else {
         for (int j = 0; j < WorldConstants::ACTIVE_REGION_WIDTH; j++) {
             if (loadedChunks[1][j] == nullptr) {
-                loadedChunks[0][j] = nullptr;
+                loadedChunks[0][j].reset();
             }
             else {
                 ChunkPosition next = loadedChunks[1][j]->getPos();
-                delete loadedChunks[0][j];
-                loadedChunks[0][j] = new Chunk(ChunkPosition(next.getX() - 1, next.getY()));
+                loadedChunks[0][j] = std::make_unique<Chunk>(ChunkPosition(next.getX() - 1, next.getY()));
             }
         }
     }
@@ -192,7 +190,7 @@ bool World::borderChunk(const Chunk& chunk ) {
 // Movement function for player based on direction by input from user
 void World::move(char input) {
     if (player.movement(input)) {
-        std::unique_ptr<Chunk> current = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH / 2][WorldConstants::ACTIVE_REGION_WIDTH / 2];
+        const Chunk* current = loadedChunks[WorldConstants::ACTIVE_REGION_WIDTH / 2][WorldConstants::ACTIVE_REGION_WIDTH / 2].get();
         if (World2Chunk(player.getPosition()) == current->getPos()) {
             return;
         }
