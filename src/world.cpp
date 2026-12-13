@@ -24,7 +24,6 @@
             }
         }
     }
-    
 }
 
 /* 
@@ -90,7 +89,6 @@ ChunkPosition World::World2Chunk(const WorldPosition& worldPos) const {
     int y = (WorldConstants::WORLD_MAX - worldPos.getY() - 1) / WorldConstants::CHUNK_SIZE;
     
     return ChunkPosition(x, y);
-    
 }
 
 // Loading functions depending on the player's direction of movement
