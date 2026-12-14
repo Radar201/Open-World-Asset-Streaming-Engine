@@ -17,7 +17,7 @@ class Asset {
     
         std::uint32_t getID() const;
         AssetType getType() const; 
-        std::string getName() const;
-        std::filesystem::path getPath() const;
+        const std::string& getName() const;
+        const std::filesystem::path& getPath() const;
         std::uint64_t getSize() const;
 };

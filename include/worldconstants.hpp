@@ -1,7 +1,9 @@
 #pragma once
 
 namespace WorldConstants {
-    // World Constants
+    /**
+     * @brief Constants related to the world and it's structure as well as the chunk system's constants.
+     */
     inline constexpr int WORLD_SIZE = 16384;
     inline constexpr int WORLD_MIN = -WORLD_SIZE / 2;
     inline constexpr int WORLD_MAX = WORLD_SIZE / 2;
@@ -11,10 +13,15 @@ namespace WorldConstants {
     inline constexpr int CHUNK_LOAD_RADIUS = 1;
     inline constexpr int ACTIVE_REGION_WIDTH = (2 * CHUNK_LOAD_RADIUS) + 1;
 
-    // Player Constants
+    /**
+     * @brief Constants related to the player and its movement within the world.
+     */
     inline constexpr int PLAYER_SPEED = 1;
 
-    // Compile-Time Validation
+    /**
+     * @brief Compile-time assertions to ensure the constants are valid and consistent.
+     * These assertions will cause a compilation error if any of the conditions are not met.
+     */
     static_assert(WORLD_SIZE > 0, "World size must be positive");
     static_assert(CHUNK_SIZE > 0, "Chunk size must be positive");
     static_assert(WORLD_SIZE % 2 == 0, "World size must be even");
