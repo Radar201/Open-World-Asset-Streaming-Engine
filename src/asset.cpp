@@ -38,13 +38,32 @@ Asset::Asset(uint32_t id, const AssetType type, const std::string& name, const s
     }
 }
 
-// Getters
+/**
+ * @brief Returns the unique identifier of the asset.
+ * @return The asset's unique identifier.
+ */
 std::uint32_t Asset::getID() const { return id; }
 
+/**
+ * @brief Returns the type of the asset.
+ * @return The asset's type.
+ */
 AssetType Asset::getType() const { return type; }
 
+/**
+ * @brief Returns the name of the asset.
+ * @return The asset's name.
+ */
 std::string Asset::getName() const { return name; }
 
+/**
+ * @brief Returns the file path of the asset.
+ * @return The asset's file path.
+ */
 std::filesystem::path Asset::getPath() const { return path; }
 
-uint64_t Asset::getSize() const { return size; }
+/**
+ * @brief Returns the size of the asset.
+ * @return The asset's size in bytes.
+ */
+std::uint64_t Asset::getSize() const { return size; }

@@ -10,7 +10,7 @@ class Asset {
         AssetType type;
         std::string name;
         std::filesystem::path path;
-        uint64_t size;
+        std::uint64_t size;
         
     public:
         Asset(std::uint32_t id, const AssetType type, const std::string& name, const std::filesystem::path& path, std::uint64_t size);
