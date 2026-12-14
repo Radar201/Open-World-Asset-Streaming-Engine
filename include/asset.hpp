@@ -1,21 +1,23 @@
+#pragma once
 #include <cstdint>
 #include <string>
+#include <filesystem>
 #include "assetType.hpp"
 
 class Asset {
     private:
-        const uint32_t id;
-        const AssetType type;
-        const std::string name;
-        const std::string path;
-        const uint64_t size;
+        std::uint32_t id;
+        AssetType type;
+        std::string name;
+        std::filesystem::path path;
+        uint64_t size;
         
     public:
-        Asset(uint32_t id, const AssetType type, const std::string& name, const std::string& path, uint32_t size) : id(id), type(type), name(name), path(path), size(size) {}
+        Asset(std::uint32_t id, const AssetType type, const std::string& name, const std::filesystem::path& path, std::uint64_t size);
     
-        const uint32_t getID() const;
-        const AssetType getType() const; 
-        const std::string getName() const;
-        const std::string getPath() const;
-        const uint64_t getSize() const;
+        std::uint32_t getID() const;
+        AssetType getType() const; 
+        std::string getName() const;
+        std::filesystem::path getPath() const;
+        std::uint64_t getSize() const;
 };
