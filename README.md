@@ -73,7 +73,7 @@ For single-configuration generators, the executable is typically in `build/` rat
 
 ## Validation
 
-The `Test-Implementations` branch contains work-in-progress validation code for coordinate transformations, chunk identifiers, and boundary behavior. Integration of repeatable tests into CMake is planned.
+The `Test-Implementations` branch has been fully implemented for all possible valid and invalid testing for Version 0.1.0 for the world and chunk spacial and movement system of the player as well as the loading and unloading of the chunks.
 
 ## Development roadmap
 
